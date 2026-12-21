@@ -1,0 +1,13 @@
+services:
+  veridata-app:
+    build: .
+    container_name: veridata-app
+    ports: ["4000:4000"]
+    environment:
+      PORT: "4000"
+      DATABASE_PATH: /data/veridata.db
+      MAX_UPLOAD_MB: "5"
+    volumes: ["veridata-data:/data"]
+    restart: unless-stopped
+volumes:
+  veridata-data:
